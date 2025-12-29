@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tetris PWA</title>
+    <link rel="stylesheet" href="ui.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#202028">
+    <style>
+        /* Override a nagyobb pályához, hogy a fejléc szélesebb legyen */
+        .header { max-width: 280px !important; }
+    </style>
+</head>
+<body>
+
+    <div id="title-screen" class="overlay">
+        <svg width="150" height="150" viewBox="0 0 100 100" class="game-logo">
+            <rect x="20" y="20" width="20" height="20" fill="#FF0D72" />
+            <rect x="40" y="20" width="20" height="20" fill="#0DC2FF" />
+            <rect x="60" y="20" width="20" height="20" fill="#0DFF72" />
+            <rect x="40" y="40" width="20" height="20" fill="#F538FF" />
+        </svg>
+        <h1>TETRIS <span style="color:#0DC2FF">PWA</span></h1>
+        <button onclick="startGame('normal')">Normal Mode</button>
+        <button onclick="startGame('endless')">Endless Mode</button>
+    </div>
+
+    <div id="game-ui" class="hidden">
+        <div class="header">
+            <div class="score-box">Score: <span id="score">0</span></div>
+            <div class="coin-box">💰 <span id="coins">0</span></div>
+        </div>
+        
+        <canvas id="tetris" width="280" height="480"></canvas>
+
+        <button id="store-btn" onclick="toggleStore()">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="white"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        </button>
+    </div>
+
+    <div id="store-overlay" class="overlay hidden">
+        <h2>Store</h2>
+        <div class="store-item" onclick="buyPowerup('removeRow', 10)">
+            <span>Eltávolítani az alsó sort</span>
+            <span class="price">10 💰</span>
+        </div>
+        <div class="store-item" onclick="buyPowerup('slowDown', 25)">
+            <span>A kockák lassabban jönnek</span>
+            <span class="price">25 💰</span>
+        </div>
+        <button onclick="toggleStore()">Vissza a játékba</button>
+    </div>
+
+    <div id="game-over-screen" class="overlay hidden">
+        <h2 id="go-title">Game Over</h2>
+        <div id="revive-container" class="hidden">
+            <p>Revive?</p>
+            <div class="timer-circle" id="timer-display">10</div>
+            <button class="revive-btn" onclick="attemptRevive()">Ujraéledes (40 🪙)</button>
+            <button class="skip-btn" onclick="finalizeGameOver()">Skip</button>
+        </div>
+        <div id="final-stats" class="hidden">
+            <button onclick="resetGame()">Main Menu</button>
+        </div>
+    </div>
+
+    <script src="tetris.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js');
+        }
+    </script>
+</body>
+</html>
